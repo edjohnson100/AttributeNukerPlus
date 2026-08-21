@@ -3,23 +3,21 @@
 **Version:** 1.2.0  
 **Author:** Ed Johnson (Making With An EdJ)
 
-**The essential cleanup utility for Autodesk Fusion developers and power users.**
+**A companion cleanup and debugging tool for Fusion add-ins that store their state in Attributes.**
 
 <img src="AttributesNuker2.png" width="50%" alt="AttributeNuker Logo">
 
 ## Introduction: The "Why" and "What"
 
-We’ve all been there: you are developing a new Fusion add-in or testing a script. You run it a dozen times. Now your design file is stuffed with hidden data: `test_data_v1`, `debug_log_entry`, `temp_config_backup`, or leftover attributes from an add-in you uninstalled months ago.
+A handful of my own add-ins — **LiveConfig**, **Changelog Sidecar**, **LiveUtilities**, **FingerJointsLive**, and **GridfinityGeneratorPlus** — keep their persistent state as Fusion Document/Custom Attributes attached to the design, often as JSON blobs. Fusion has no native UI for viewing or managing those Attributes, so when I needed to clear out a stale saved config, remove one bad snapshot, or just see what an add-in had actually written into a file, there was no way to do it short of hand-editing the design's internals.
 
-Fusion doesn't provide a native way to see or delete these invisible "Named Values" (Attributes) that get attached to your design. 
+**Attribute Nuker Plus** is the tool I built to fix that. It scans the active design, lists every Attribute in a table, and lets you selectively delete them — including individual keys or list items *inside* a JSON attribute, without touching the rest of it. Editing came later, mainly so I could fix a typo or clarify a value in place instead of deleting an entry and losing it.
 
-**Attribute Nuker Plus** is a lightweight Python script designed to solve this problem. It acts as a "Deep Clean" utility for your Fusion files, and is the perfect companion tool for users of the **LiveUtilities** suite.
-
-* **Total Transparency:** Scans the entire active design to find *every* hidden attribute.
+* **Total Transparency:** Scans the entire active design to find *every* attribute.
 * **Surgical Precision:** View attributes in a table and select exactly which ones to delete.
-* **JSON X-Ray:** Unique "X-Ray" tech detects if an attribute contains JSON data (like the payloads used in **LiveUtilities**) and lets you expand it to delete *individual keys* or *list items* without destroying the entire attribute.
-* **In-Place Editing:** Don't need to nuke the whole thing? Check **Edit** instead of **Nuke** to open a resizable, multi-line text box for that attribute (or a single JSON key/list item) and fix the value directly. JSON edits are validated before they're saved, so a stray comma can't silently corrupt your data.
-* **Developer Companion:** Written specifically to assist in the development and troubleshooting of data-heavy tools like *LiveConfig* and *Changelog Sidecar*, allowing you to reset specific states without nuking your entire setup.
+* **JSON X-Ray:** Detects when an attribute's value is JSON (the storage format used by LiveConfig, Changelog Sidecar, and the rest) and lets you expand it to delete *individual keys* or *list items* without destroying the entire attribute.
+* **In-Place Editing:** Don't need to delete a value — just fix it. Check **Edit** instead of **Nuke** to open a resizable, multi-line text box for that attribute (or a single JSON key/list item) and edit it directly. JSON edits are validated before they're saved, so a typo in the edit can't silently corrupt the attribute.
+* **Developer Companion:** Built specifically for debugging and cleaning up the JSON-blob-heavy state used by *LiveConfig* and *Changelog Sidecar*, letting you reset one specific value without wiping out everything else those add-ins have saved.
 
 ## Installation
 
