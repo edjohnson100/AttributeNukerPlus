@@ -19,6 +19,13 @@ A handful of my own add-ins — **LiveConfig**, **Changelog Sidecar**, **LiveUti
 * **In-Place Editing:** Don't need to delete a value — just fix it. Check **Edit** instead of **Nuke** to open a resizable, multi-line text box for that attribute (or a single JSON key/list item) and edit it directly. JSON edits are validated before they're saved, so a typo in the edit can't silently corrupt the attribute.
 * **Developer Companion:** Built specifically for debugging and cleaning up the JSON-blob-heavy state used by *LiveConfig* and *Changelog Sidecar*, letting you reset one specific value without wiping out everything else those add-ins have saved.
 
+---
+## ✨ What's New in v1.2.0
+
+* **In-Place Attribute & JSON Editing:** Check **Edit** instead of **Nuke** to modify attribute values or individual JSON keys/list items directly in the dashboard, with automatic JSON validation before saving.
+
+*For older release notes, please see the **[CHANGELOG](CHANGELOG.md)**.*
+
 ## Installation
 
 Unlike *LiveUtilities* (which is an Add-In), **Attribute Nuker Plus** is a **Script**. This means it only runs when you tell it to and doesn't run in the background.
@@ -28,21 +35,19 @@ Unlike *LiveUtilities* (which is an Add-In), **Attribute Nuker Plus** is a **Scr
 This script requires a quick manual installation. You can choose to install it in Fusion's default directory or a custom folder of your choice.
 
 #### Option 1: Install in the Default Fusion Directory
-1. **Download:** Download the source code as a ZIP file and extract the `AttributeNukerPlus-main` folder. Rename the folder to `AttributeNukerPlus` (remove the `-main` suffix) — Fusion requires the folder name to match the script name exactly, so it won't run correctly if you skip this step.
-Download the zip file using the green `Code` button above or simply click this link: [AttributeNukerPlus Main Branch](https://github.com/edjohnson100/AttributeNukerPlus/archive/refs/heads/main.zip)
-*(Alternatively, grab the `AttributeNukerPlus-vX.Y.Z.zip` asset from the [latest Release](https://github.com/edjohnson100/AttributeNukerPlus/releases/latest) — its folder is already named `AttributeNukerPlus`, so you can skip the rename step.)*
+1. **Download:** Download the latest release ZIP (`AttributeNukerPlus-vX.Y.Z.zip`) from the [Latest Release](https://github.com/edjohnson100/AttributeNukerPlus/releases/latest) and extract the `AttributeNukerPlus` folder (it is already named correctly for Fusion).
+   *(Alternatively, download the [AttributeNukerPlus Main Branch](https://github.com/edjohnson100/AttributeNukerPlus/archive/refs/heads/main.zip) or use the green `Code` button → **Download ZIP**, then extract and rename `AttributeNukerPlus-main` to `AttributeNukerPlus` — Fusion requires the folder name to match the script name exactly.)*
 2. **Move the Folder:** Move the entire `AttributeNukerPlus` folder into your native Fusion Scripts directory:
    * **Windows:** `%appdata%\Autodesk\Autodesk Fusion 360\API\Scripts`
      * *Note: This path is hidden by default in Windows. Copy and paste the entire path above into the File Explorer address bar to navigate there directly, bypassing the need to toggle hidden files/folders on.*
    * **Mac:** `~/Library/Application Support/Autodesk/Autodesk Fusion 360/API/Scripts`
-     * *Note: `~/Library` is hidden by default on macOS as well. In Finder, press `Cmd+Shift+G` (Go to Folder), paste the path above, and press Enter to navigate there directly. (Unverified on an actual Mac as of this writing — please confirm and adjust this note if it's not accurate.)*
+     * *Note: `~/Library` is hidden by default on macOS as well. In Finder, press `Cmd+Shift+G` (Go to Folder), paste the path above, and press Enter to navigate there directly.*
 3. **Open Fusion:** Press `Shift + S` to open the **Scripts and Add-Ins** dialog.
 4. **Run the Script:** Make sure the **Scripts** filter checkbox is checked. You should see **AttributeNukerPlus** in the list of scripts. Click the **Run** icon to execute the script.
 
 #### Option 2: Install in a Custom Directory
-1. **Download:** Download the source code as a ZIP file and extract the `AttributeNukerPlus-main` folder. Rename the folder to `AttributeNukerPlus` (remove the `-main` suffix) — Fusion requires the folder name to match the script name exactly, so it won't run correctly if you skip this step.
-Download the zip file using the green `Code` button above or simply click this link: [AttributeNukerPlus Main Branch](https://github.com/edjohnson100/AttributeNukerPlus/archive/refs/heads/main.zip)
-*(Alternatively, grab the `AttributeNukerPlus-vX.Y.Z.zip` asset from the [latest Release](https://github.com/edjohnson100/AttributeNukerPlus/releases/latest) — its folder is already named `AttributeNukerPlus`, so you can skip the rename step.)*
+1. **Download:** Download the latest release ZIP (`AttributeNukerPlus-vX.Y.Z.zip`) from the [Latest Release](https://github.com/edjohnson100/AttributeNukerPlus/releases/latest) and extract the `AttributeNukerPlus` folder (it is already named correctly for Fusion).
+   *(Alternatively, download the [AttributeNukerPlus Main Branch](https://github.com/edjohnson100/AttributeNukerPlus/archive/refs/heads/main.zip) or use the green `Code` button → **Download ZIP**, then extract and rename `AttributeNukerPlus-main` to `AttributeNukerPlus` — Fusion requires the folder name to match the script name exactly.)*
 2. **Organize:** Create a dedicated folder on your computer for your Fusion tools (e.g., `Documents\Fusion_Tools`) and move the `AttributeNukerPlus` folder inside it.
 3. **Open Fusion:** Press `Shift + S` to open the **Scripts and Add-Ins** dialog.
 4. **Add the Script:** Click the grey **"+"** icon next to the search box at the top of the dialog and select **Script or add-in from device**.
